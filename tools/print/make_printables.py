@@ -34,7 +34,14 @@ def main(only):
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     port = srv.server_address[1]
-    browser = find_browser()
+    pw = None
+    try:  # Playwright (used in GitHub Actions) is the most reliable; fall back to the Chrome command line
+        from playwright.sync_api import sync_playwright
+        pw = sync_playwright().start()
+        chromium = pw.chromium.launch()
+        browser = None
+    except ImportError:
+        browser = find_browser()
     made = 0
     for app in apps:
         if only and app["id"] not in only:
@@ -46,6 +53,17 @@ def main(only):
             out = os.path.join(out_dir, p["file"])
             if os.path.exists(out):
                 os.remove(out)
+            if pw:
+                page = chromium.new_page()
+                page.add_init_script("window.print = () => {}")
+                page.goto(url, wait_until="networkidle")
+                page.wait_for_timeout(1500)
+                page.emulate_media(media="print")
+                page.pdf(path=out, format="Letter", prefer_css_page_size=True, print_background=True)
+                page.close()
+                print("made", os.path.relpath(out, ROOT))
+                made += 1
+                continue
             # Note: newer Chrome ignores --print-to-pdf when --virtual-time-budget is set; use --timeout.
             res = subprocess.run([browser, "--headless", "--disable-gpu", "--no-sandbox", "--no-pdf-header-footer",
                                   "--timeout=6000", f"--print-to-pdf={out}", url],
@@ -55,6 +73,9 @@ def main(only):
                 sys.exit(f"FAILED: browser did not write {os.path.relpath(out, ROOT)}")
             print("made", os.path.relpath(out, ROOT))
             made += 1
+    if pw:
+        chromium.close()
+        pw.stop()
     srv.shutdown()
     print(made, "PDF(s)")
 

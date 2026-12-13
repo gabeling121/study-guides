@@ -38,6 +38,11 @@ jobs:
           echo "ids=$ids" >> "$GITHUB_OUTPUT"
           echo "run=$run" >> "$GITHUB_OUTPUT"
           echo "Run: $run  Guides: ${ids:-all}"
+      - name: Install Playwright
+        if: steps.which.outputs.run == 'yes'
+        run: |
+          pip install playwright
+          python3 -m playwright install --with-deps chromium
       - name: Make PDFs
         if: steps.which.outputs.run == 'yes'
         run: python3 tools/print/make_printables.py ${{ steps.which.outputs.ids }}
