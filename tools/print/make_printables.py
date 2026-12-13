@@ -44,9 +44,13 @@ def main(only):
         for p in app.get("printables", []):
             url = f"http://127.0.0.1:{port}/{app['grade']}/{app['id']}/index.html?pdf=1#{p['hash']}"
             out = os.path.join(out_dir, p["file"])
+            if os.path.exists(out):
+                os.remove(out)
             subprocess.run([browser, "--headless=new", "--disable-gpu", "--no-sandbox", "--no-pdf-header-footer",
                             "--virtual-time-budget=6000", f"--print-to-pdf={out}", url],
                            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
+            if not os.path.exists(out) or os.path.getsize(out) == 0:
+                sys.exit(f"FAILED: browser did not write {os.path.relpath(out, ROOT)}")
             print("made", os.path.relpath(out, ROOT))
             made += 1
     srv.shutdown()

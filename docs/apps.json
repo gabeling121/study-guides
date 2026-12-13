@@ -423,6 +423,36 @@
           "hash": "print=key"
         }
       ]
+    },
+    {
+      "grade": "4th-grade",
+      "id": "scientific-method",
+      "title": "The Scientific Method",
+      "subject": "Science",
+      "emoji": "🔬",
+      "description": "Fill in your Scientific Method notes, learn the 6 steps in order, and practice the 3 types of variables.",
+      "added": "2026-12-13",
+      "stats": {
+        "key": "scimethod_stats",
+        "total": 70
+      },
+      "printables": [
+        {
+          "title": "Worksheet (with word bank)",
+          "file": "Scientific Method - Worksheet with Word Bank.pdf",
+          "hash": "print=bank"
+        },
+        {
+          "title": "Worksheet (no word bank)",
+          "file": "Scientific Method - Worksheet.pdf",
+          "hash": "print=blank"
+        },
+        {
+          "title": "Answer key",
+          "file": "Scientific Method - Answer Key.pdf",
+          "hash": "print=key"
+        }
+      ]
     }
   ]
 }
