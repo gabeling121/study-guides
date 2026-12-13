@@ -301,7 +301,7 @@
   // Worksheet: "bank" (with word bank), "blank" (no word bank), "key" (answers filled in)
   function printSheet(kind) {
     const sheet = document.getElementById("worksheet");
-    const words = shuffle([...new Set(BLANKS.filter(b => !b.step).map(b => b.word.toLowerCase()))]);
+    const words = [...new Set(BLANKS.filter(b => !b.step).map(b => b.word.toLowerCase()))].sort();
     const steps = shuffle([...STEPS]);
     sheet.innerHTML = `<h2>The Scientific Method Notes${kind === "key" ? " -- Answer key" : kind === "bank" ? " (with word bank)" : ""}</h2>
       <p>Name: ____________________</p>

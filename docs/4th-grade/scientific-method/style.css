@@ -153,7 +153,9 @@ body.nodiagram #panel { width: 100%; max-width: 820px; margin: 0 auto; border: 0
 .expbox { background: #fff; border: 2px dashed #9cc7bb; border-radius: 12px; padding: 8px 12px; margin: 8px 0; font-size: 17px; }
 .tag { display: inline-block; background: #fff1c2; color: #6b5300; border-radius: 10px; padding: 1px 8px; font-size: 13px; vertical-align: middle; }
 @media print {
-  #worksheet .line { margin: 0 0 10pt; line-height: 1.9; }
+  body.nodiagram #worksheet { font-size: 11.5pt; }
+  #worksheet h2 { font-size: 17pt; }
+  #worksheet .line { margin: 0 0 3pt; line-height: 1.65; }
   #worksheet .line.step { margin-left: 18pt; }
   #worksheet .bl { display: inline-block; min-width: 1.1in; border-bottom: 1px solid #000; text-align: center; font-weight: bold; }
   #worksheet .bl.long { min-width: 3.2in; }
